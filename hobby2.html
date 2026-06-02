@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanon PROFILE</title>
+    <link rel="stylesheet" href="css/style(t).css">
+    <link rel="icon" href="syasin/aikon.jpg" type="image/png">
+</head>
+
+<body>
+    <!-- 動く光を増やすコードだよ！ -->
+    <div class="bg-tentacles">
+    <span style="left:20%; animation-delay:1s;"></span>
+    <span style="left:40%; animation-delay:2s;"></span>
+    <span style="left:70%; animation-delay:3s;"></span>
+    </div>
+    <header>
+        <h1><a href="index.html"><img src="syasin/uesyasin (1).jpg " alt="watasinojikosyoukai"></a></h1>
+        <nav class="global-nav">
+            <ul>
+                <li ><a href="index.html">Profile</a></li>
+                <li><a href="arbeit1.html">Arbeit1</a></li>
+                <li><a href="arbeit2.html">Arbeit2</a></li>
+                <li><a href="hobby1.html">Hobby1</a></li>
+                <li><a href="hobby2.html">Hobby2</a></li>
+                <li><a href="favorite.html">Favorite</a></li>
+                <li><a href="recommendation.html">Recommendation</a></li>
+            </ul>
+        </nav>
+    </header>
+    <div class="content-wrapper">
+    <div class="profile-card">
+        <div class="card-deco">&copy; 2026 </div>
+        
+        <!-- メインタイトル -->
+        <div class="title-zone">TRPG</div>
+        <h3>ルール概要</h3>
+        <p>TRPG（テーブルトーク・ロールプレイングゲーム）は、<br>
+            会話とサイコロを使って遊ぶアナログゲームです。<br>
+            ゲームマスター（GM）が提示する状況に対し、<br>
+            プレイヤー（PL）は自分のキャラクターとして<br>
+            どのように行動するかを言葉で宣言し、<br>
+            サイコロの出目で成功・失敗を判定しながら物語を進めます</p>
+        <img src="syasin/main.png">
+
+        <h3>世界観</h3>
+        <p>クトゥルフ神話TRPGは、H・P・ラヴクラフトらが創り出した<br>
+        「クトゥルフ神話」がベースのホラーTRPGです。<br>
+        プレイヤーは一般人（探索者）となり、<br>
+        宇宙的恐怖や狂気に立ち向かいます。<br>
+        世界を救うことよりも、真実を知って<br>
+        発狂したり生還したりすることが醍醐味です。</p>
+        <a href="https://product.kadokawa.co.jp/cthulhu/play/coc-play/entry-991789.html" target="_blank"><img src="syasin/trpga.jpg"></a>
+        <p>KADOKWAのTRPG説明サイトに飛ぶよ！<br>
+           公式を超えるのは無理そうなので公式を見て勉強してね。</p>
+    </div>    
+            <aside class="sidebar">
+        <h3>関連リンク</h3>
+
+        <div class="side-box">
+            <a href="https://www.instagram.com/?hl=ja" target="_blank"><img src="syasin/insta (1).png"></a>
+        </div>
+
+        <div class="side-box">
+            <a href="https://discord.com/" target="_blank"><img src="syasin/discord_1 (1).png"></a>
+        </div>
+
+    </aside>
+    </div>
+    <script>
+const tentacles = document.querySelectorAll(".bg-tentacles span");
+
+// 初期位置ランダム配置
+tentacles.forEach((t, i) => {
+    t.style.left = (20 + i * 20) + "%";
+});
+
+// マウス追従
+document.addEventListener("mousemove", (e) => {
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+
+    tentacles.forEach((t) => {
+        const rect = t.getBoundingClientRect();
+        const tX = rect.left + rect.width / 2;
+        const tY = rect.top;
+
+        const dx = mouseX - tX;
+        const dy = mouseY - tY;
+
+        // 角度計算
+        const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+        // 距離
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        // 逃げる or 追う調整
+        const rotate = angle - 90;
+
+        // 距離で反応強さ変える
+        const strength = Math.min(distance / 300, 1);
+
+        t.style.transform =
+            `rotate(${rotate}deg) scaleY(${1 + strength * 0.5})`;
+    });
+});
+</script>
+</body>

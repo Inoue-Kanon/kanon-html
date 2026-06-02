@@ -1,0 +1,173 @@
+/* 全体設定 */
+body {
+    margin: 0;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+    background-color: #f5f3ef; 
+    /* 和紙風 */
+    color: #2b2b2b;
+}
+
+/* ヘッダー */
+header {
+    background: linear-gradient(90deg, #1a1a1a, #3a0000);
+    padding: 10px 0;
+    text-align: center;
+}
+
+/* タイトル画像 */
+header img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ナビゲーション */
+.global-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.global-nav a {
+    text-decoration: none;
+    color: #f0d98c; /* 金色 */
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.global-nav a:hover {
+    color: #ffffff;
+    border-bottom: 2px solid #f0d98c;
+}
+
+/* プロフィールカード */
+.profile-card {
+    width: 80%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fffdf8;
+    border: 2px solid #c0a060; /* 金風 */
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* 上の装飾 */
+.card-deco {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    font-size: 12px;
+    color: #888;
+}
+
+/* タイトル */
+.title-zone {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #7b001c; 
+    margin-bottom: 20px;
+}
+
+/* 画像 */
+.profile-card img {
+    display: block;
+    margin: 0 auto 20px;
+    max-width: 100%;
+    border: 1px solid #ccc;
+}
+
+/* 説明文 */
+.profile-card h4 {
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* 名前見出し */
+.profile-card h3 {
+    border-left: 6px solid #7b001c;
+    padding-left: 10px;
+    margin-top: 30px;
+    font-size: 20px;
+}
+
+/* 和風っぽい区切り */
+.profile-card h3::after {
+    content: "✿";
+    margin-left: 10px;
+    color: #c0a060;
+}
+.member-list {
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+    list-style: none;
+    gap: 20px;
+}
+.member-list img {
+    border: none;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.member-list img:hover {
+    transform: scale(1.05);
+}
+.member-list li {
+    width: 30%;
+    background: #fffaf0;
+    padding: 15px;
+    border: 1px solid #c0a060;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* 見出し */
+.member-list h3 {
+    text-align: center;
+    color: #7b001c;
+    margin-bottom: 10px;
+}
+
+/* 説明 */
+.member-list p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 桜の背景 */
+.sakura {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* クリック邪魔しない */
+    z-index: 0;
+}
+
+/* 花びら */
+.sakura span {
+    position: absolute;
+    top: -10px;
+    width: 15px;
+    height: 15px;
+    background: pink;
+    border-radius: 50% 50% 50% 0;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+/* 落ちるアニメーション */
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+    }
+}

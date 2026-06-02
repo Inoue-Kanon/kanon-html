@@ -1,0 +1,369 @@
+         /* 全体の背景 */
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: #0b0f19;
+    background-image: 
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 20px 20px;
+    font-family: 'Consolas', 'Courier New', 'Hiragino Kaku Gothic ProN', sans-serif;
+    color: #e2e8f0;
+    padding: 40px 20px;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+ .content-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    max-width: 1000px;
+}   
+header h1 {
+    margin: 5px 0 10px;
+}
+
+.global-nav {
+    display: flex;
+    gap: 15px;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.05);
+    border-bottom: 2px solid #00f2fe;
+    margin-bottom: 40px;
+}
+.global-nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.global-nav ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.global-nav a:hover {
+    background: rgba(0,242,254,0.15);
+}
+/* プロフ帳の本体 */
+.profile-card {
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid transparent;
+    border-image: linear-gradient(135deg, #00f2fe, #4facfe, #000) 1;
+    box-shadow: 0 20px 50px rgba(0, 242, 254, 0.15);
+    max-width: 600px;
+    width: 100%;
+    padding: 35px;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+/* 画面右上の装飾 */
+.card-deco {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 11px;
+    color: #00f2fe;
+    letter-spacing: 2px;
+    font-weight: bold;
+    opacity: 0.8;
+}
+
+/* タイトルエリア */
+.title-zone {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 10px #00f2fe, 0 0 20px #00f2fe;
+}
+
+/* 基本情報エリア */
+.basic-info {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+ @media (max-width: 480px) {
+    .basic-info { flex-direction: column; align-items: center; }
+}
+
+/* メイン入力欄 */
+.name-inputs {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+}
+
+
+/* グリッドレイアウト*/
+.q-and-a {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+@media (max-width: 500px) {
+    .q-and-a { grid-template-columns: 1fr; }
+}
+.content-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+/* サイドバー */
+.sidebar {
+    width: 250px;
+
+    background: rgba(15, 23, 42, 0.75);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 2px solid transparent;
+    border-image: linear-gradient(
+        135deg,
+        #00f2fe,
+        #4facfe,
+        #000
+    ) 1;
+
+    padding: 20px;
+
+    box-shadow:
+        0 0 20px rgba(0,242,254,0.15);
+
+    color: white;
+}
+.sidebar img {
+    width: 100%;
+    height: auto;
+}
+.sidebar h3 {
+    color: #00f2fe;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 0 10px #00f2fe;
+}
+.side-box {
+    background: rgba(255,255,255,0.03);
+
+    border-left: 3px solid #00f2fe;
+
+    padding: 10px;
+
+    margin-bottom: 15px;
+}
+.side-box p {
+    color: #4facfe;
+
+    font-size: 12px;
+
+    margin: 0 0 5px 0;
+
+    text-transform: uppercase;
+}
+.side-box span {
+    color: white;
+
+    font-size: 14px;
+}
+/* 背景触手レイヤー */
+.bg-tentacles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* 触手(光)本体 */
+.bg-tentacles::before,
+.bg-tentacles::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 300px;
+    background: linear-gradient(180deg, rgba(0,242,254,0.4), rgba(0,0,50,0.1));
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.3;
+    animation: bgTentacleMove 6s ease-in-out infinite;
+}
+
+/* 左触手(次があればもっとうねらせる) */
+.bg-tentacles::before {
+    left: 10%;
+    bottom: -50px;
+    transform-origin: bottom;
+}
+
+/* 右触手(もう光でいいや) */
+.bg-tentacles::after {
+    right: 15%;
+    bottom: -50px;
+    animation-delay: 3s;
+    transform-origin: bottom;
+}
+
+/* 動き */
+@keyframes bgTentacleMove {
+    0% {
+        transform: rotate(-15deg) scaleY(1);
+    }
+    50% {
+        transform: rotate(20deg) scaleY(1.4);
+    }
+    100% {
+        transform: rotate(-15deg) scaleY(1);
+    }
+}
+body > * {
+    position: relative;
+    z-index: 1;
+}
+.bg-tentacles span {
+    position: absolute;
+    bottom: -100px;
+    width: 25px;
+    height: 350px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(0, 242, 254, 0.6),
+        rgba(0, 100, 200, 0.3),
+        rgba(0, 0, 50, 0.1)
+    );
+
+    border-radius: 50% 50% 40% 60%;
+    filter: blur(2px);
+    opacity: 0.25;
+
+    transform-origin: bottom;
+
+    transition: transform 0.2s ease; 
+        transition: transform 0.4s ease;
+}
+.bg-tentacles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+/* 触手(光になっちゃった) */
+.bg-tentacles span {
+    position: absolute;
+    bottom: -100px;
+
+    width: 25px;
+    height: 350px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(0, 242, 254, 0.6),
+        rgba(0, 100, 200, 0.3),
+        rgba(0, 0, 50, 0.1)
+    );
+
+    border-radius: 50% 50% 40% 60%;
+    filter: blur(2px);
+
+    opacity: 0.25;
+
+    transform-origin: bottom;
+
+    animation: tentacleReal 8s ease-in-out infinite;
+}
+
+/* 個体差つける（超重要！） */
+.bg-tentacles span:nth-child(2) {
+    height: 300px;
+    animation-delay: 2s;
+}
+.bg-tentacles span:nth-child(3) {
+    height: 400px;
+    animation-delay: 4s;
+}
+.bg-tentacles span:nth-child(4) {
+    height: 280px;
+    animation-delay: 1s;
+}
+
+/*　光モーション */
+@keyframes tentacleReal {
+    0% {
+        transform: rotate(-15deg) scaleY(1);
+        border-radius: 50% 50% 40% 60%;
+        filter: blur(2px);
+        box-shadow: 0 0 20px rgba(0,242,254,0.3);
+        filter: blur(2px) brightness(0.8);
+        animation: tentacleReal 10s ease-in-out infinite;
+
+    }
+
+    25% {
+        transform: rotate(10deg) scaleY(1.2);
+        border-radius: 60% 40% 50% 50%;
+        filter: blur(3px);
+        box-shadow: 0 0 20px rgba(0,242,254,0.3);
+        filter: blur(2px) brightness(0.8);
+        animation: tentacleReal 10s ease-in-out infinite;
+
+    }
+
+    50% {
+        transform: rotate(20deg) scaleY(1.4);
+        border-radius: 40% 60% 60% 40%;
+        filter: blur(2px);
+        box-shadow: 0 0 20px rgba(0,242,254,0.3);
+        filter: blur(2px) brightness(0.8);
+        animation: tentacleReal 10s ease-in-out infinite;
+    }
+
+    75% {
+        transform: rotate(-5deg) scaleY(1.2);
+        border-radius: 55% 45% 45% 55%;
+        filter: blur(3px);
+        box-shadow: 0 0 20px rgba(0,242,254,0.3);
+        filter: blur(2px) brightness(0.8);
+        animation: tentacleReal 10s ease-in-out infinite;
+    }
+
+    100% {
+        transform: rotate(-15deg) scaleY(1);
+        border-radius: 50% 50% 40% 60%;
+        filter: blur(2px);
+        box-shadow: 0 0 20px rgba(0,242,254,0.3);
+        filter: blur(2px) brightness(0.8);
+        animation: tentacleReal 10s ease-in-out infinite;
+    }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanon PROFILE</title>
+    <link rel="stylesheet" href="css/style(v).css">
+    <link rel="icon" href="syasin/aikon.jpg" type="image/png">
+</head>
+
+<body>
+    <div class="sakura">
+        <script>
+for (let i = 0; i < 30; i++) {
+    let sakura = document.createElement("span");
+    sakura.style.left = Math.random() * 100 + "vw";
+    sakura.style.animationDuration = (5 + Math.random() * 5) + "s";
+    sakura.style.opacity = Math.random();
+    sakura.style.transform = "scale(" + Math.random() + ")";
+    
+    document.querySelector(".sakura").appendChild(sakura);
+}
+        </script>
+    </div>
+    <header>
+        <nav class="global-nav">
+            <ul>
+                <li ><a href="index.html">Profile</a></li>
+                <li><a href="arbeit1.html">Arbeit1</a></li>
+                <li><a href="arbeit2.html">Arbeit2</a></li>
+                <li><a href="hobby1.html">Hobby1</a></li>
+                <li><a href="hobby2.html">Hobby2</a></li>
+                <li><a href="favorite.html">Favorite</a></li>
+                <li><a href="recommendation.html">Recommendation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="profile-card">
+        
+        <!-- メインタイトル -->
+        <div class="title-zone">VΔLZ</div>
+        <img src="syasin/valz.webp">
+        <h4>VΔLZ(ヴァルツ)とは、VTuberグループ「にじさんじ」に所属し、<br>
+            桜魔皇国出身という共通点を持った、<br>
+            弦月藤士郎/長尾景/甲斐田晴の3人によるユニット。<br>
+            得意とする歌唱や作曲を中心に、<br>
+            新たな表現にも果敢にチャレンジし可能性を広げている</h4>
+
+        <ul class="member-list">
+            <li>
+                <a href="https://www.youtube.com/@GenzukiTojiro" target="_blank"><img src="syasin/tojirou (1).png"></a>
+                <h3>弦月藤士郎</h3>
+        <p>皇国に仕える官吏。「神」の管理や、「神」との連絡役を任されている。変わり者が多い「神」を相手に抜け目のない仕事をしており、周囲からの評価が高い。</p></li>
+            <li>
+                <a href="https://www.youtube.com/@NagaoKei" target="_blank"><img src="syasin/Nagao (1).png"></a>
+                <h3>長尾景</h3>
+        <p>皇都で祓魔業を営む青年。報酬さえ払えば、どんな仕事も請け負うともっぱらの評判。剣術だけでなく、武術や呪いにも長けている。</p></li>
+            <li>
+                <a href="https://www.youtube.com/@KaidaHaru" target="_blank"><img src="syasin/Kaida (1).png"></a>
+                <h3>甲斐田晴</h3>
+        <p>皇都でも著名な、「魔」の研究者。屋敷で研究に没頭しており、その姿を知る者は少ない。切れ者だが怠け者でもあるため、興味のないことには関わろうとしない。</p></li>
+        </ul>
+    </div>    
+</body>
